@@ -6,19 +6,23 @@ load("//private:parse.bzl", "parse_version")
 load("//private:util.bzl", "BAZEL_VERSION", "ge", "lt", "parse_incompatible_env")
 
 def _assert_lt(a, b):
+    # type: (str, str) -> None
     if parse_version(a) >= parse_version(b):
         fail("expected '{}' to be less than '{}', but was not the case".format(a, b))
 
 def _assert_eq(a, b):
+    # type: (str, str) -> None
     if parse_version(a) != parse_version(b):
         fail("expected '{}' to be equal to '{}', but was not the case".format(a, b))
 
 def _assert_incompatible_env(value, default, expected):
+    # type: (str | None, bool, bool) -> None
     actual = parse_incompatible_env("TEST_VAR", value, default)
     if actual != expected:
         fail("expected parse_incompatible_env('TEST_VAR', {}, {}) to be {}, got {}".format(repr(value), default, expected, actual))
 
 def run_test(name):
+    # type: (str) -> None
     """Performs some loading-time assertions about bazel_features' APIs, and creates a fake test target.
 
     Args:

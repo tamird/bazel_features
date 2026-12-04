@@ -13,6 +13,7 @@ def _is_bzlmod_enabled_test(ctx):
 is_bzlmod_enabled_test = unittest.make(_is_bzlmod_enabled_test)
 
 def bazel_features_test_suite(name):
+    # type: (str) -> None
     return unittest.suite(
         name,
         is_bzlmod_enabled_test,
